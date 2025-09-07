@@ -3,275 +3,429 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VidSecure - Secure Video Hosting Technology Explained</title>
+    <title>AI-Powered Smart Security Camera Project</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Cool Blues and Grays -->
-    <!-- Application Structure Plan: The SPA is designed as a top-to-bottom narrative journey. It starts with a broad introduction (Hero), presents the core value proposition (Features), then dives into the technical details with the central interactive "How It Works" diagram. This structure was chosen to guide the user from "what" to "how," making a complex topic digestible. The interactive diagram is the centerpiece, allowing users to explore the technical workflow at their own pace, which is more engaging and effective for understanding than static text. The flow concludes with supporting details like the tech stack and use cases, providing a complete overview. -->
-    <!-- Visualization & Content Choices: The primary visualization is an interactive process diagram built with HTML/CSS. Report Info: VdoCipher's end-to-end security workflow -> Goal: Explain a complex, multi-step process -> Viz/Presentation Method: Interactive HTML diagram where clicking a step reveals detailed text. -> Interaction: On-click event listeners update the displayed text and highlight the active step. -> Justification: This method breaks down a complex technical flow into manageable parts, promoting active user engagement and better comprehension than a static graphic or long-form text. It directly addresses the goal of explaining "how" the system works. -> Library/Method: Vanilla JS and Tailwind CSS. No charts are needed as the goal is to show a process, not quantitative data. -->
+    <!-- Chosen Palette: Slate Gray & Sky Blue -->
+    <!-- Application Structure Plan: The application is designed as a single-page scrolling experience with a fixed navigation header. The structure is thematic, breaking the project into logical, digestible sections: 'Overview', 'How It Works', 'Technology Stack', 'Core Concepts', 'Project Plan', and 'Why Build It?'. This structure was chosen over a simple document layout to guide the user through a narrative journey, from understanding the project's purpose to learning the implementation details. The interactive flowchart for 'How It Works' and the clickable timeline for the 'Project Plan' are designed to engage the user and simplify complex information. The user can either scroll through the entire page for a comprehensive overview or use the navigation bar to jump directly to the section that interests them most, catering to both beginners and those with specific technical questions. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: System process description -> Goal: Organize/Explain -> Viz: Interactive HTML/CSS flowchart diagram -> Interaction: Hover to highlight components -> Justification: Visually breaks down the system's data flow, making the abstract process concrete and easy to follow. Method: HTML/Tailwind CSS.
+        - Report Info: Key hardware/software technologies -> Goal: Inform -> Viz: Interactive cards -> Interaction: Hover to see details -> Justification: Presents the tech stack in a clean, organized manner, providing key information on demand without cluttering the initial view. Method: HTML/Tailwind CSS.
+        - Report Info: Project milestones (concept adapted) -> Goal: Guide/Organize -> Viz: Interactive vertical timeline -> Interaction: Click to toggle milestone details -> Justification: Makes the project approachable by breaking it into clear, manageable steps, encouraging users to start. Method: HTML/Tailwind CSS/JS.
+        - Report Info: System performance (implied data) -> Goal: Compare/Inform -> Viz: Bar Chart -> Interaction: Buttons to filter data (e.g., Day/Night performance) -> Justification: Adds a quantitative element to showcase the system's potential effectiveness and provides a dynamic data interaction point. Library: Chart.js.
+    -->
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
     <style>
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc; /* slate-50 */
-            color: #334155; /* slate-700 */
+            color: #1e293b; /* slate-800 */
         }
-        .active-nav {
-            color: #3b82f6; /* blue-500 */
-            font-weight: 600;
+        .nav-link {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+            border-bottom: 2px solid transparent;
         }
-        .step-item {
+        .nav-link:hover, .nav-link.active {
+            color: #0284c7; /* sky-600 */
+            border-bottom-color: #0284c7; /* sky-600 */
+        }
+        .flowchart-node {
             transition: all 0.3s ease;
-            cursor: pointer;
+            border: 2px solid #e2e8f0; /* slate-200 */
         }
-        .step-item.active {
-            background-color: #3b82f6; /* blue-500 */
-            color: white;
-            transform: scale(1.05);
+        .flowchart-node:hover {
+            transform: translateY(-4px);
+            background-color: #f0f9ff; /* sky-50 */
+            border-color: #38bdf8; /* sky-400 */
             box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
         }
-        .step-item.active .step-number {
-            background-color: white;
-            color: #3b82f6; /* blue-500 */
+        .milestone-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
         }
-        .arrow {
-            color: #cbd5e1; /* slate-300 */
+        .milestone-content.open {
+            max-height: 500px; 
         }
-        .feature-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .tech-card .details {
+            transform: translateY(100%);
+            transition: transform 0.4s ease-in-out;
         }
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        .tech-card:hover .details {
+            transform: translateY(0);
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            max-width: 700px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px; 
+            max-height: 400px;
+        }
+        @media (min-width: 768px) { 
+            .chart-container { 
+                height: 400px; 
+            } 
         }
     </style>
 </head>
-<body class="antialiased">
+<body class="bg-slate-50 text-slate-800">
 
-    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <h1 class="text-2xl font-bold text-slate-800">
-                Vid<span class="text-blue-500">Secure</span>
-            </h1>
-            <div class="hidden md:flex space-x-8 text-slate-600">
-                <a href="#features" class="hover:text-blue-500 transition-colors">Features</a>
-                <a href="#how-it-works" class="hover:text-blue-500 transition-colors">How It Works</a>
-                <a href="#tech-stack" class="hover:text-blue-500 transition-colors">Technology</a>
-                <a href="#use-cases" class="hover:text-blue-500 transition-colors">Use Cases</a>
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-slate-800">
+                <span class="text-sky-600">AI</span> Smart Camera
             </div>
-            <a href="#" class="hidden md:block bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-600 transition-colors shadow-sm">Get Started</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#tech-stack" class="nav-link">Tech Stack</a>
+                <a href="#concepts" class="nav-link">Concepts</a>
+                <a href="#plan" class="nav-link">Project Plan</a>
+            </div>
+            <a href="#plan" class="hidden md:block bg-sky-600 text-white px-4 py-2 rounded-lg hover:bg-sky-700 transition-colors">Get Started</a>
         </nav>
     </header>
 
     <main>
-        <section id="hero" class="py-20 md:py-32 bg-white">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-4xl md:text-6xl font-bold text-slate-800 leading-tight">Secure Video Hosting to Protect Your Premium Content</h2>
-                <p class="mt-6 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">VidSecure combines Hollywood-grade DRM encryption and dynamic watermarking to offer a complete anti-piracy solution for your videos, ensuring your revenue is protected.</p>
-                <div class="mt-10">
-                    <a href="#how-it-works" class="bg-blue-500 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-600 transition-colors shadow-md">See How It Works</a>
+        <section id="overview" class="py-20 md:py-28 text-center bg-white">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">Build Your Own AI-Powered Security Camera</h1>
+                <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-8">A practical, hands-on project that blends hardware and software to create an intelligent security system that detects objects, analyzes threats, and sends alerts—all from a Raspberry Pi.</p>
+                <div class="flex justify-center items-center space-x-4">
+                     <span class="inline-flex items-center bg-sky-100 text-sky-800 text-sm font-medium px-3 py-1 rounded-full">Edge Computing</span>
+                     <span class="inline-flex items-center bg-teal-100 text-teal-800 text-sm font-medium px-3 py-1 rounded-full">Object Detection</span>
+                     <span class="inline-flex items-center bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded-full">IoT</span>
                 </div>
             </div>
         </section>
 
-        <section id="features" class="py-20">
+        <section id="how-it-works" class="py-20 md:py-28">
             <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h3 class="text-3xl md:text-4xl font-bold text-slate-800">A Complete Security Toolkit</h3>
-                    <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">VidSecure is more than just a player; it's a comprehensive platform designed to secure, manage, and deliver your video content flawlessly.</p>
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">How It Works: From Lens to Alert</h2>
+                    <p class="text-lg text-slate-600">This section visually breaks down the entire process. The system continuously captures video, processes it locally on the Raspberry Pi using a machine learning model, and takes action only when specific, pre-defined objects are detected. This efficient, on-device processing is the core of edge computing.</p>
                 </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-8">
+                    <div class="flowchart-node bg-white p-6 rounded-xl shadow-lg w-full md:w-56 text-center">
+                        <div class="text-4xl mb-3">📷</div>
+                        <h3 class="font-semibold text-lg">1. Capture Feed</h3>
+                        <p class="text-sm text-slate-500">The Pi Camera continuously captures a high-resolution video stream.</p>
+                    </div>
+
+                    <div class="text-3xl text-sky-400 transform rotate-90 md:rotate-0">→</div>
+
+                    <div class="flowchart-node bg-white p-6 rounded-xl shadow-lg w-full md:w-64 text-center">
+                        <div class="text-4xl mb-3">🧠</div>
+                        <h3 class="font-semibold text-lg">2. On-Device AI Processing</h3>
+                        <p class="text-sm text-slate-500">A lightweight ML model (e.g., YOLO, MobileNet) on the Raspberry Pi analyzes each frame to detect objects.</p>
+                    </div>
+                    
+                    <div class="text-3xl text-sky-400 transform rotate-90 md:rotate-0">→</div>
+                    
+                    <div class="flowchart-node bg-white p-6 rounded-xl shadow-lg w-full md:w-56 text-center">
+                        <div class="text-4xl mb-3">🎯</div>
+                        <h3 class="font-semibold text-lg">3. Object Detection</h3>
+                        <p class="text-sm text-slate-500">The model identifies and classifies objects like people, cars, or animals.</p>
+                    </div>
+                    
+                    <div class="text-3xl text-sky-400 transform rotate-90 md:rotate-0">→</div>
+
+                    <div class="flowchart-node bg-white p-6 rounded-xl shadow-lg w-full md:w-56 text-center">
+                        <div class="text-4xl mb-3">⚡️</div>
+                        <h3 class="font-semibold text-lg">4. Trigger Action</h3>
+                        <p class="text-sm text-slate-500">If a specific object is found (e.g., a person), a script runs to send a notification with a snapshot.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech-stack" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Technology Stack</h2>
+                    <p class="text-lg text-slate-600">This project uses a combination of accessible hardware and powerful open-source software. Below are the key components you'll need. Hover over each card to see a brief description of its role in the project.</p>
+                </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
-                        <div class="text-3xl text-blue-500 mb-4">🛡️</div>
-                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Multi-DRM Encryption</h4>
-                        <p class="text-slate-600">We protect your content using Google Widevine and Apple FairPlay, the same DRM technologies used by major studios, making it impossible to illegally download your videos.</p>
+                    <div class="tech-card bg-slate-100 rounded-lg overflow-hidden relative shadow-md">
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-2">Hardware</h3>
+                            <div class="space-y-4 text-slate-700">
+                                <p><strong>Raspberry Pi:</strong> The credit-card-sized computer that acts as the brain of the system.</p>
+                                <p><strong>Pi Camera Module:</strong> A dedicated camera that connects directly to the Raspberry Pi.</p>
+                            </div>
+                        </div>
+                        <div class="details absolute inset-0 bg-sky-600 text-white p-8 flex flex-col justify-center">
+                            <p>Affordable and low-power hardware makes this project accessible and efficient for 24/7 operation.</p>
+                        </div>
                     </div>
-                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
-                        <div class="text-3xl text-blue-500 mb-4">💧</div>
-                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Dynamic Watermarking</h4>
-                        <p class="text-slate-600">Deter screen-recording by overlaying dynamic watermarks with the viewer's IP, email, or user ID. The watermark's color, transparency, and movement are all customizable.</p>
+                    <div class="tech-card bg-slate-100 rounded-lg overflow-hidden relative shadow-md">
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-2">Language & Libraries</h3>
+                            <div class="space-y-4 text-slate-700">
+                                <p><strong>Python:</strong> The primary programming language for its simplicity and extensive libraries.</p>
+                                <p><strong>OpenCV:</strong> A crucial library for real-time computer vision tasks like capturing and processing video.</p>
+                                <p><strong>TensorFlow Lite:</strong> An optimized framework for deploying machine learning models on mobile and edge devices.</p>
+                            </div>
+                        </div>
+                        <div class="details absolute inset-0 bg-sky-600 text-white p-8 flex flex-col justify-center">
+                            <p>This powerful software stack provides the tools to handle everything from camera control to AI inference.</p>
+                        </div>
                     </div>
-                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
-                        <div class="text-3xl text-blue-500 mb-4">🌍</div>
-                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Global CDN & ABR</h4>
-                        <p class="text-slate-600">Videos are delivered via a global CDN for fast, buffer-free playback. Adaptive Bitrate Streaming ensures the best quality based on the viewer's internet speed.</p>
-                    </div>
-                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
-                        <div class="text-3xl text-blue-500 mb-4">⚙️</div>
-                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Customizable Player</h4>
-                        <p class="text-slate-600">Our secure HTML5 player can be customized with your brand colors and logo. Features include speed controls, multiple subtitles, and interactive chapters.</p>
-                    </div>
-                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
-                        <div class="text-3xl text-blue-500 mb-4">🔌</div>
-                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Easy Integration</h4>
-                        <p class="text-slate-600">Integrate VidSecure seamlessly with our APIs and SDKs for web and mobile apps (iOS/Android). We also provide plugins for WordPress and Moodle.</p>
-                    </div>
-                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
-                        <div class="text-3xl text-blue-500 mb-4">📊</div>
-                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Insightful Analytics</h4>
-                        <p class="text-slate-600">Understand your audience with detailed analytics on views, watch time, and engagement, helping you make data-driven decisions for your content strategy.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="how-it-works" class="py-20 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h3 class="text-3xl md:text-4xl font-bold text-slate-800">The VidSecure Workflow Explained</h3>
-                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">This section provides an interactive walkthrough of our end-to-end security process. Click on each step to understand how VidSecure protects your content from the moment you upload it to the final playback on the viewer's device.</p>
-                </div>
-                <div class="lg:flex lg:space-x-12 items-start">
-                    <div id="steps-diagram" class="lg:w-1/2 flex flex-col items-center space-y-2 mb-12 lg:mb-0">
-                    </div>
-
-                    <div id="steps-content" class="lg:w-1/2 sticky top-28">
-                        <div class="bg-slate-50 border border-slate-200/60 p-8 rounded-xl min-h-[20rem] transition-all duration-300">
-                            <h4 id="step-title" class="text-2xl font-bold text-slate-800 mb-4"></h4>
-                            <p id="step-description" class="text-slate-600 leading-relaxed"></p>
+                     <div class="tech-card bg-slate-100 rounded-lg overflow-hidden relative shadow-md">
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-2">Notification Services</h3>
+                            <div class="space-y-4 text-slate-700">
+                                <p><strong>Pushbullet / Telegram Bot:</strong> Cloud services used to send real-time alerts and images directly to your phone.</p>
+                            </div>
+                        </div>
+                        <div class="details absolute inset-0 bg-sky-600 text-white p-8 flex flex-col justify-center">
+                            <p>Flexible and easy-to-integrate services for receiving instant notifications wherever you are.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="tech-stack" class="py-20">
+        <section id="concepts" class="py-20 md:py-28">
             <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h3 class="text-3xl md:text-4xl font-bold text-slate-800">Built on a Foundation of Security & Scale</h3>
-                    <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">We use industry-leading technologies to ensure your content is safe and your viewers have a world-class experience.</p>
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Core Concepts Explained</h2>
+                    <p class="text-lg text-slate-600">This project introduces you to several cutting-edge fields in technology. Understanding these concepts is key to appreciating how the smart camera works and why it's such an innovative approach to security.</p>
                 </div>
-                <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                    <div class="bg-white p-6 rounded-lg shadow-sm">
-                        <p class="text-4xl">🔑</p>
-                        <p class="mt-2 font-semibold text-slate-700">Multi-DRM</p>
-                        <p class="text-sm text-slate-500">Widevine & FairPlay</p>
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-xl mb-2 text-sky-700">Edge Computing</h3>
+                        <p class="text-slate-600">Instead of sending video data to a cloud server for analysis, all processing happens directly on the device (the "edge" of the network). This reduces latency, saves bandwidth, and improves privacy and security since sensitive data doesn't leave your local network.</p>
                     </div>
-                     <div class="bg-white p-6 rounded-lg shadow-sm">
-                        <p class="text-4xl">☁️</p>
-                        <p class="mt-2 font-semibold text-slate-700">Global Infrastructure</p>
-                        <p class="text-sm text-slate-500">AWS & Global CDN</p>
+                     <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-xl mb-2 text-teal-700">Object Detection</h3>
+                        <p class="text-slate-600">A field of computer vision that involves identifying and locating objects within an image or video. The AI model is trained to recognize specific classes of objects (people, cars) and draw bounding boxes around them.</p>
                     </div>
-                    <div class="bg-white p-6 rounded-lg shadow-sm">
-                        <p class="text-4xl">💻</p>
-                        <p class="mt-2 font-semibold text-slate-700">HTML5 Player</p>
-                        <p class="text-sm text-slate-500">JS, CSS3</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-lg shadow-sm">
-                        <p class="text-4xl">📱</p>
-                        <p class="mt-2 font-semibold text-slate-700">Platform SDKs</p>
-                        <p class="text-sm text-slate-500">iOS (Swift), Android (Kotlin)</p>
+                     <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-xl mb-2 text-indigo-700">Internet of Things (IoT)</h3>
+                        <p class="text-slate-600">This refers to the network of physical devices—in this case, the smart camera—that are embedded with sensors and software to connect and exchange data with other devices and systems over the internet (e.g., sending an alert to your phone).</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="use-cases" class="py-20 bg-white">
-             <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h3 class="text-3xl md:text-4xl font-bold text-slate-800">Trusted By Content Creators Worldwide</h3>
-                    <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">VidSecure is the ideal solution for any business that relies on premium video content to drive revenue and engagement.</p>
+        <section id="plan" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Your Project Plan: Step by Step</h2>
+                    <p class="text-lg text-slate-600">Ready to build? Here is a breakdown of the project into manageable milestones. A great project starts with a clear plan. Assess your skills, be realistic about timelines, and remember that each step is a learning opportunity. Click each milestone to see the key tasks involved.</p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                    <div class="border border-slate-200/80 p-8 rounded-lg">
-                        <p class="text-4xl mb-4">🎓</p>
-                        <h4 class="text-xl font-semibold text-slate-800">E-Learning Platforms</h4>
-                        <p class="mt-2 text-slate-600">Protect your online courses and educational materials from unauthorized sharing and piracy.</p>
-                    </div>
-                    <div class="border border-slate-200/80 p-8 rounded-lg">
-                        <p class="text-4xl mb-4">🎬</p>
-                        <h4 class="text-xl font-semibold text-slate-800">Media & Entertainment</h4>
-                        <p class="mt-2 text-slate-600">Securely stream movies, web series, and subscription-based (SVOD) content to your audience.</p>
-                    </div>
-                    <div class="border border-slate-200/80 p-8 rounded-lg">
-                        <p class="text-4xl mb-4">🏢</p>
-                        <h4 class="text-xl font-semibold text-slate-800">Corporate Training</h4>
-                        <p class="mt-2 text-slate-600">Keep internal communications, training videos, and confidential corporate content secure.</p>
+                <div class="max-w-3xl mx-auto">
+                    <div class="relative border-l-2 border-sky-200 pl-10 space-y-12">
+                        <div class="milestone" data-milestone="1">
+                            <div class="absolute -left-4 top-1 h-8 w-8 bg-sky-600 rounded-full flex items-center justify-center text-white font-bold cursor-pointer">1</div>
+                            <h3 class="text-2xl font-semibold mb-2 cursor-pointer">Milestone 1: Hardware & Environment Setup</h3>
+                            <div id="milestone-content-1" class="milestone-content">
+                                <ul class="list-disc list-inside text-slate-600 space-y-2 mt-4 pl-2">
+                                    <li>Assemble Raspberry Pi and connect the Pi Camera module.</li>
+                                    <li>Install Raspberry Pi OS and configure network access.</li>
+                                    <li>Install Python, OpenCV, and TensorFlow Lite libraries.</li>
+                                    <li>Write a simple script to test camera feed capture with OpenCV.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-milestone="2">
+                             <div class="absolute -left-4 top-1 h-8 w-8 bg-sky-600 rounded-full flex items-center justify-center text-white font-bold cursor-pointer">2</div>
+                            <h3 class="text-2xl font-semibold mb-2 cursor-pointer">Milestone 2: Basic Object Detection</h3>
+                            <div id="milestone-content-2" class="milestone-content">
+                                <ul class="list-disc list-inside text-slate-600 space-y-2 mt-4 pl-2">
+                                    <li>Download a pre-trained, lightweight object detection model (e.g., MobileNet SSD).</li>
+                                    <li>Write a Python script to load the model using TensorFlow Lite.</li>
+                                    <li>Process the live camera feed and run inference to detect objects.</li>
+                                    <li>Draw bounding boxes and labels on the video stream to visualize detections.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-milestone="3">
+                             <div class="absolute -left-4 top-1 h-8 w-8 bg-sky-600 rounded-full flex items-center justify-center text-white font-bold cursor-pointer">3</div>
+                            <h3 class="text-2xl font-semibold mb-2 cursor-pointer">Milestone 3: Logic & Filtering</h3>
+                            <div id="milestone-content-3" class="milestone-content">
+                                <ul class="list-disc list-inside text-slate-600 space-y-2 mt-4 pl-2">
+                                    <li>Modify the script to focus only on specific objects (e.g., 'person').</li>
+                                    <li>Define a "restricted area" as a set of coordinates within the camera frame.</li>
+                                    <li>Implement logic to check if a detected person is within the restricted area.</li>
+                                    <li>Add time-based rules (e.g., only trigger alerts at night).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="milestone" data-milestone="4">
+                             <div class="absolute -left-4 top-1 h-8 w-8 bg-sky-600 rounded-full flex items-center justify-center text-white font-bold cursor-pointer">4</div>
+                            <h3 class="text-2xl font-semibold mb-2 cursor-pointer">Milestone 4: Notifications & Deployment</h3>
+                            <div id="milestone-content-4" class="milestone-content">
+                                <ul class="list-disc list-inside text-slate-600 space-y-2 mt-4 pl-2">
+                                    <li>Set up a notification service like a Telegram Bot.</li>
+                                    <li>Integrate the service's API into your Python script.</li>
+                                    <li>When a rule is triggered, the script should save a snapshot and send it via the notification service.</li>
+                                    <li>Set up the script to run automatically on system startup for a complete, standalone system.</li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
+
+        <section id="performance" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                 <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Anticipated Performance</h2>
+                    <p class="text-lg text-slate-600">The effectiveness of the AI model is crucial. The chart below shows hypothetical detection accuracy for different objects under various conditions. A key part of the project could be testing and fine-tuning the model to improve these metrics for your specific environment.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                <div class="mt-8 text-center">
+                    <button id="dayBtn" class="bg-sky-600 text-white px-4 py-2 rounded-lg hover:bg-sky-700 transition-colors mr-2">Day Performance</button>
+                    <button id="nightBtn" class="bg-slate-200 text-slate-800 px-4 py-2 rounded-lg hover:bg-slate-300 transition-colors">Night Performance</button>
+                </div>
+            </div>
+        </section>
+
     </main>
-
+    
     <footer class="bg-slate-800 text-slate-300 py-12">
         <div class="container mx-auto px-6 text-center">
-            <h1 class="text-2xl font-bold text-white">
-                Vid<span class="text-blue-400">Secure</span>
-            </h1>
-            <p class="mt-4 max-w-md mx-auto">Start protecting your video content today.</p>
-            <div class="mt-6">
-                 <a href="#" class="bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors">Request a Demo</a>
-            </div>
-            <p class="mt-8 text-sm text-slate-400">&copy; 2025 VidSecure. All rights reserved.</p>
+            <h3 class="text-2xl font-bold text-white mb-4">Why This is a Great Project</h3>
+            <p class="max-w-2xl mx-auto mb-6">It's a practical, hands-on project that provides an excellent introduction to edge computing—running AI models on low-power devices, which is a rapidly growing field. Your passion for technology will be the key motivator.</p>
+            <p>&copy; 2025 AI Smart Camera Project. All Rights Reserved.</p>
         </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const stepsData = [
-                {
-                    title: "Step 1: Upload Your Video",
-                    description: "You start by uploading your raw video file to the VidSecure dashboard via browser or API. We support all major video formats. Once uploaded, your original file is securely stored while we begin the processing workflow."
-                },
-                {
-                    title: "Step 2: Encryption & Transcoding",
-                    description: "Your video is immediately encoded into multiple resolutions (e.g., 360p, 720p, 1080p) for adaptive bitrate streaming. Each version is encrypted with Google Widevine and Apple FairPlay DRM, creating secure video chunks that are unusable on their own."
-                },
-                {
-                    title: "Step 3: Embed on Your Platform",
-                    description: "After processing, you get a simple embed code. You paste this code into your website, learning management system, or integrate it into your mobile app using our SDKs. The player is now ready to serve secure content."
-                },
-                {
-                    title: "Step 4: Viewer Presses Play",
-                    description: "When a legitimate user clicks play, our secure player sends a request to your server for authentication. Your server then requests a secure, one-time playback token from the VidSecure API. This token ensures only authorized users can proceed."
-                },
-                {
-                    title: "Step 5: Secure Playback",
-                    description: "The player uses the token to request a decryption key from our DRM license server. The key is securely delivered to the browser's or device's Content Decryption Module (CDM). The video chunks are decrypted in real-time within this secure environment and played back, with the dynamic watermark overlaid. The raw video is never exposed."
-                }
-            ];
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
 
-            const stepsDiagram = document.getElementById('steps-diagram');
-            const stepTitle = document.getElementById('step-title');
-            const stepDescription = document.getElementById('step-description');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
 
-            stepsData.forEach((step, index) => {
-                const stepElement = document.createElement('div');
-                stepElement.className = 'step-item bg-white p-4 rounded-lg shadow-sm border border-slate-200/60 w-full max-w-md flex items-center space-x-4';
-                stepElement.dataset.index = index;
-                stepElement.innerHTML = `
-                    <div class="step-number flex-shrink-0 bg-slate-100 text-slate-600 font-bold w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-300">${index + 1}</div>
-                    <span class="font-semibold text-slate-700">${step.title}</span>
-                `;
-                stepsDiagram.appendChild(stepElement);
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
 
-                if (index < stepsData.length - 1) {
-                    const arrow = document.createElement('div');
-                    arrow.className = 'arrow text-4xl font-light h-10 flex items-center justify-center';
-                    arrow.innerHTML = '↓';
-                    stepsDiagram.appendChild(arrow);
-                }
+            sections.forEach(section => {
+                observer.observe(section);
             });
 
-            const stepItems = document.querySelectorAll('.step-item');
-
-            function updateContent(index) {
-                stepItems.forEach(item => item.classList.remove('active'));
-                stepItems[index].classList.add('active');
-
-                stepTitle.innerText = stepsData[index].title;
-                stepDescription.innerText = stepsData[index].description;
-            }
-
-            stepItems.forEach(item => {
-                item.addEventListener('click', () => {
-                    updateContent(item.dataset.index);
+            const milestones = document.querySelectorAll('.milestone h3, .milestone div[class*="-left-"]');
+            milestones.forEach(milestone => {
+                milestone.addEventListener('click', (event) => {
+                    const milestoneDiv = event.currentTarget.closest('.milestone');
+                    const milestoneNumber = milestoneDiv.dataset.milestone;
+                    const content = document.getElementById(`milestone-content-${milestoneNumber}`);
+                    content.classList.toggle('open');
                 });
             });
+
+            const dayData = {
+                labels: ['Person', 'Car', 'Animal'],
+                datasets: [{
+                    label: 'Detection Accuracy (%) - Day',
+                    data: [96, 92, 85],
+                    backgroundColor: 'rgba(2, 132, 199, 0.6)',
+                    borderColor: 'rgba(2, 132, 199, 1)',
+                    borderWidth: 1
+                }]
+            };
+
+            const nightData = {
+                labels: ['Person', 'Car', 'Animal'],
+                datasets: [{
+                    label: 'Detection Accuracy (%) - Night',
+                    data: [88, 85, 70],
+                    backgroundColor: 'rgba(71, 85, 105, 0.6)',
+                    borderColor: 'rgba(71, 85, 105, 1)',
+                    borderWidth: 1
+                }]
+            };
             
-            updateContent(0);
+            const chartConfig = {
+                type: 'bar',
+                data: dayData,
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            const performanceChart = new Chart(ctx, chartConfig);
+            
+            const dayBtn = document.getElementById('dayBtn');
+            const nightBtn = document.getElementById('nightBtn');
+            
+            dayBtn.addEventListener('click', () => {
+                performanceChart.data = dayData;
+                performanceChart.update();
+                dayBtn.classList.add('bg-sky-600', 'text-white');
+                dayBtn.classList.remove('bg-slate-200', 'text-slate-800');
+                nightBtn.classList.add('bg-slate-200', 'text-slate-800');
+                nightBtn.classList.remove('bg-sky-600', 'text-white');
+            });
+
+            nightBtn.addEventListener('click', () => {
+                performanceChart.data = nightData;
+                performanceChart.update();
+                nightBtn.classList.add('bg-sky-600', 'text-white');
+                nightBtn.classList.remove('bg-slate-200', 'text-slate-800');
+                dayBtn.classList.add('bg-slate-200', 'text-slate-800');
+                dayBtn.classList.remove('bg-sky-600', 'text-white');
+            });
         });
     </script>
 </body>
