@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidSecure - Secure Video Hosting Technology Explained</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Cool Blues and Grays -->
+    <!-- Application Structure Plan: The SPA is designed as a top-to-bottom narrative journey. It starts with a broad introduction (Hero), presents the core value proposition (Features), then dives into the technical details with the central interactive "How It Works" diagram. This structure was chosen to guide the user from "what" to "how," making a complex topic digestible. The interactive diagram is the centerpiece, allowing users to explore the technical workflow at their own pace, which is more engaging and effective for understanding than static text. The flow concludes with supporting details like the tech stack and use cases, providing a complete overview. -->
+    <!-- Visualization & Content Choices: The primary visualization is an interactive process diagram built with HTML/CSS. Report Info: VdoCipher's end-to-end security workflow -> Goal: Explain a complex, multi-step process -> Viz/Presentation Method: Interactive HTML diagram where clicking a step reveals detailed text. -> Interaction: On-click event listeners update the displayed text and highlight the active step. -> Justification: This method breaks down a complex technical flow into manageable parts, promoting active user engagement and better comprehension than a static graphic or long-form text. It directly addresses the goal of explaining "how" the system works. -> Library/Method: Vanilla JS and Tailwind CSS. No charts are needed as the goal is to show a process, not quantitative data. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #334155; /* slate-700 */
+        }
+        .active-nav {
+            color: #3b82f6; /* blue-500 */
+            font-weight: 600;
+        }
+        .step-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .step-item.active {
+            background-color: #3b82f6; /* blue-500 */
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .step-item.active .step-number {
+            background-color: white;
+            color: #3b82f6; /* blue-500 */
+        }
+        .arrow {
+            color: #cbd5e1; /* slate-300 */
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-slate-800">
+                Vid<span class="text-blue-500">Secure</span>
+            </h1>
+            <div class="hidden md:flex space-x-8 text-slate-600">
+                <a href="#features" class="hover:text-blue-500 transition-colors">Features</a>
+                <a href="#how-it-works" class="hover:text-blue-500 transition-colors">How It Works</a>
+                <a href="#tech-stack" class="hover:text-blue-500 transition-colors">Technology</a>
+                <a href="#use-cases" class="hover:text-blue-500 transition-colors">Use Cases</a>
+            </div>
+            <a href="#" class="hidden md:block bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-600 transition-colors shadow-sm">Get Started</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-6xl font-bold text-slate-800 leading-tight">Secure Video Hosting to Protect Your Premium Content</h2>
+                <p class="mt-6 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">VidSecure combines Hollywood-grade DRM encryption and dynamic watermarking to offer a complete anti-piracy solution for your videos, ensuring your revenue is protected.</p>
+                <div class="mt-10">
+                    <a href="#how-it-works" class="bg-blue-500 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-600 transition-colors shadow-md">See How It Works</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-800">A Complete Security Toolkit</h3>
+                    <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">VidSecure is more than just a player; it's a comprehensive platform designed to secure, manage, and deliver your video content flawlessly.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
+                        <div class="text-3xl text-blue-500 mb-4">🛡️</div>
+                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Multi-DRM Encryption</h4>
+                        <p class="text-slate-600">We protect your content using Google Widevine and Apple FairPlay, the same DRM technologies used by major studios, making it impossible to illegally download your videos.</p>
+                    </div>
+                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
+                        <div class="text-3xl text-blue-500 mb-4">💧</div>
+                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Dynamic Watermarking</h4>
+                        <p class="text-slate-600">Deter screen-recording by overlaying dynamic watermarks with the viewer's IP, email, or user ID. The watermark's color, transparency, and movement are all customizable.</p>
+                    </div>
+                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
+                        <div class="text-3xl text-blue-500 mb-4">🌍</div>
+                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Global CDN & ABR</h4>
+                        <p class="text-slate-600">Videos are delivered via a global CDN for fast, buffer-free playback. Adaptive Bitrate Streaming ensures the best quality based on the viewer's internet speed.</p>
+                    </div>
+                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
+                        <div class="text-3xl text-blue-500 mb-4">⚙️</div>
+                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Customizable Player</h4>
+                        <p class="text-slate-600">Our secure HTML5 player can be customized with your brand colors and logo. Features include speed controls, multiple subtitles, and interactive chapters.</p>
+                    </div>
+                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
+                        <div class="text-3xl text-blue-500 mb-4">🔌</div>
+                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Easy Integration</h4>
+                        <p class="text-slate-600">Integrate VidSecure seamlessly with our APIs and SDKs for web and mobile apps (iOS/Android). We also provide plugins for WordPress and Moodle.</p>
+                    </div>
+                    <div class="feature-card bg-white p-8 rounded-xl shadow-sm border border-slate-200/60">
+                        <div class="text-3xl text-blue-500 mb-4">📊</div>
+                        <h4 class="text-xl font-semibold text-slate-800 mb-2">Insightful Analytics</h4>
+                        <p class="text-slate-600">Understand your audience with detailed analytics on views, watch time, and engagement, helping you make data-driven decisions for your content strategy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-800">The VidSecure Workflow Explained</h3>
+                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">This section provides an interactive walkthrough of our end-to-end security process. Click on each step to understand how VidSecure protects your content from the moment you upload it to the final playback on the viewer's device.</p>
+                </div>
+                <div class="lg:flex lg:space-x-12 items-start">
+                    <div id="steps-diagram" class="lg:w-1/2 flex flex-col items-center space-y-2 mb-12 lg:mb-0">
+                    </div>
+
+                    <div id="steps-content" class="lg:w-1/2 sticky top-28">
+                        <div class="bg-slate-50 border border-slate-200/60 p-8 rounded-xl min-h-[20rem] transition-all duration-300">
+                            <h4 id="step-title" class="text-2xl font-bold text-slate-800 mb-4"></h4>
+                            <p id="step-description" class="text-slate-600 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech-stack" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-800">Built on a Foundation of Security & Scale</h3>
+                    <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">We use industry-leading technologies to ensure your content is safe and your viewers have a world-class experience.</p>
+                </div>
+                <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <p class="text-4xl">🔑</p>
+                        <p class="mt-2 font-semibold text-slate-700">Multi-DRM</p>
+                        <p class="text-sm text-slate-500">Widevine & FairPlay</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <p class="text-4xl">☁️</p>
+                        <p class="mt-2 font-semibold text-slate-700">Global Infrastructure</p>
+                        <p class="text-sm text-slate-500">AWS & Global CDN</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <p class="text-4xl">💻</p>
+                        <p class="mt-2 font-semibold text-slate-700">HTML5 Player</p>
+                        <p class="text-sm text-slate-500">JS, CSS3</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <p class="text-4xl">📱</p>
+                        <p class="mt-2 font-semibold text-slate-700">Platform SDKs</p>
+                        <p class="text-sm text-slate-500">iOS (Swift), Android (Kotlin)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="use-cases" class="py-20 bg-white">
+             <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-800">Trusted By Content Creators Worldwide</h3>
+                    <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">VidSecure is the ideal solution for any business that relies on premium video content to drive revenue and engagement.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="border border-slate-200/80 p-8 rounded-lg">
+                        <p class="text-4xl mb-4">🎓</p>
+                        <h4 class="text-xl font-semibold text-slate-800">E-Learning Platforms</h4>
+                        <p class="mt-2 text-slate-600">Protect your online courses and educational materials from unauthorized sharing and piracy.</p>
+                    </div>
+                    <div class="border border-slate-200/80 p-8 rounded-lg">
+                        <p class="text-4xl mb-4">🎬</p>
+                        <h4 class="text-xl font-semibold text-slate-800">Media & Entertainment</h4>
+                        <p class="mt-2 text-slate-600">Securely stream movies, web series, and subscription-based (SVOD) content to your audience.</p>
+                    </div>
+                    <div class="border border-slate-200/80 p-8 rounded-lg">
+                        <p class="text-4xl mb-4">🏢</p>
+                        <h4 class="text-xl font-semibold text-slate-800">Corporate Training</h4>
+                        <p class="mt-2 text-slate-600">Keep internal communications, training videos, and confidential corporate content secure.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-2xl font-bold text-white">
+                Vid<span class="text-blue-400">Secure</span>
+            </h1>
+            <p class="mt-4 max-w-md mx-auto">Start protecting your video content today.</p>
+            <div class="mt-6">
+                 <a href="#" class="bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors">Request a Demo</a>
+            </div>
+            <p class="mt-8 text-sm text-slate-400">&copy; 2025 VidSecure. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const stepsData = [
+                {
+                    title: "Step 1: Upload Your Video",
+                    description: "You start by uploading your raw video file to the VidSecure dashboard via browser or API. We support all major video formats. Once uploaded, your original file is securely stored while we begin the processing workflow."
+                },
+                {
+                    title: "Step 2: Encryption & Transcoding",
+                    description: "Your video is immediately encoded into multiple resolutions (e.g., 360p, 720p, 1080p) for adaptive bitrate streaming. Each version is encrypted with Google Widevine and Apple FairPlay DRM, creating secure video chunks that are unusable on their own."
+                },
+                {
+                    title: "Step 3: Embed on Your Platform",
+                    description: "After processing, you get a simple embed code. You paste this code into your website, learning management system, or integrate it into your mobile app using our SDKs. The player is now ready to serve secure content."
+                },
+                {
+                    title: "Step 4: Viewer Presses Play",
+                    description: "When a legitimate user clicks play, our secure player sends a request to your server for authentication. Your server then requests a secure, one-time playback token from the VidSecure API. This token ensures only authorized users can proceed."
+                },
+                {
+                    title: "Step 5: Secure Playback",
+                    description: "The player uses the token to request a decryption key from our DRM license server. The key is securely delivered to the browser's or device's Content Decryption Module (CDM). The video chunks are decrypted in real-time within this secure environment and played back, with the dynamic watermark overlaid. The raw video is never exposed."
+                }
+            ];
+
+            const stepsDiagram = document.getElementById('steps-diagram');
+            const stepTitle = document.getElementById('step-title');
+            const stepDescription = document.getElementById('step-description');
+
+            stepsData.forEach((step, index) => {
+                const stepElement = document.createElement('div');
+                stepElement.className = 'step-item bg-white p-4 rounded-lg shadow-sm border border-slate-200/60 w-full max-w-md flex items-center space-x-4';
+                stepElement.dataset.index = index;
+                stepElement.innerHTML = `
+                    <div class="step-number flex-shrink-0 bg-slate-100 text-slate-600 font-bold w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-300">${index + 1}</div>
+                    <span class="font-semibold text-slate-700">${step.title}</span>
+                `;
+                stepsDiagram.appendChild(stepElement);
+
+                if (index < stepsData.length - 1) {
+                    const arrow = document.createElement('div');
+                    arrow.className = 'arrow text-4xl font-light h-10 flex items-center justify-center';
+                    arrow.innerHTML = '↓';
+                    stepsDiagram.appendChild(arrow);
+                }
+            });
+
+            const stepItems = document.querySelectorAll('.step-item');
+
+            function updateContent(index) {
+                stepItems.forEach(item => item.classList.remove('active'));
+                stepItems[index].classList.add('active');
+
+                stepTitle.innerText = stepsData[index].title;
+                stepDescription.innerText = stepsData[index].description;
+            }
+
+            stepItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    updateContent(item.dataset.index);
+                });
+            });
+            
+            updateContent(0);
+        });
+    </script>
+</body>
+</html>
